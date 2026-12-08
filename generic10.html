@@ -1,0 +1,103 @@
+<!DOCTYPE HTML>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+<head>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<title>Memory Constellations – Multimodal embeddings</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<a href="index.html" class="title">&#x1F878</a>
+				<nav>
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="#" class="active">Memory Constellations</a></li>
+					</ul>
+				</nav>
+			</header>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+				<section id="main" class="wrapper">
+					<div class="inner">
+						<h1 class="major">Memory Constellations</h1>
+						<p><strong>Python · FastAPI · Qdrant · ImageBind · UMAP · DBSCAN · React / TypeScript · Docker</strong> (hackathon, May 2026).</p>
+						<ul class="actions">
+							<li><a href="https://github.com/beloof/hackathon" class="button" style="font-size: 15px;"><i class="fa-brands fa-github"></i>&nbsp; Repository</a></li>
+						</ul>
+
+						<div class="box alt">
+							<div class="row gtr-uniform">
+								<div class="col-12"><span class="image fit"><img src="images/constellations/poster.jpg" alt="The night-sky background the memories are drawn on" /></span></div>
+							</div>
+						</div>
+						<p>Personal memories (texts, photos and sounds) become stars in a night sky. Memories with similar meaning sit close together and are linked into constellations. You can explore the sky, add new memories, and write a diary entry to find the memories related to it.</p>
+
+						<hr style="border-width: 5px" />
+						<h2>Pipeline</h2>
+						<hr />
+						<ul>
+							<li><strong>Multimodal embeddings:</strong> every memory is embedded with <strong>ImageBind</strong>, which puts text, images and audio in one shared vector space, so a photo and a text about the same moment end up close.</li>
+							<li><strong>Vector search:</strong> vectors and metadata are stored in <strong>Qdrant</strong>, which also serves the similarity search for the diary.</li>
+							<li><strong>2D layout:</strong> <strong>UMAP</strong> projects the vectors to star positions. The fitted model is saved, so a new memory is placed on the existing map without recomputing it.</li>
+							<li><strong>Constellations:</strong> <strong>DBSCAN</strong> groups nearby stars into clusters (isolated ones stay as strays), and a <strong>minimum spanning tree</strong> per cluster, with weight 1 − cosine similarity, draws the lines.</li>
+							<li><strong>Refit:</strong> an admin endpoint recomputes the whole layout in the background once enough memories have been added.</li>
+						</ul>
+
+						<hr style="border-width: 5px" />
+						<h2>Frontend</h2>
+						<hr />
+						<ul>
+							<li>React + TypeScript app that draws the sky on an HTML canvas: pan and zoom, twinkling stars, shooting stars.</li>
+							<li>A <strong>telescope mode</strong> to focus on one area, a panel to upload memories, and a diary panel showing related memories.</li>
+						</ul>
+
+						<hr style="border-width: 5px" />
+						<h2>Architecture</h2>
+						<hr />
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Part</th><th>Role</th></tr></thead>
+								<tbody>
+									<tr><td>services/embedding_service.py</td><td>ImageBind embeddings for text, images and audio</td></tr>
+									<tr><td>database/qdrant_manager.py</td><td>Qdrant collections, storage and similarity search</td></tr>
+									<tr><td>scripts/init_qdrant.py</td><td>Seeding: embed → UMAP → DBSCAN → MST</td></tr>
+									<tr><td>api/routes/</td><td>FastAPI routes: memories, viewport, diary, admin refit</td></tr>
+									<tr><td>frontend/src/</td><td>React/TS canvas renderer and UI panels</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer" class="wrapper alt">
+				<div class="inner">
+					<ul class="menu">
+						<li>&copy; LASSIOUED Badis. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
